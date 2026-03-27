@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Text Processor</title>
+</head>
+
+<body>
+
+<h2>Enter Text</h2>
+
+<textarea id="text_input" rows="10" cols="60" placeholder="Enter text here..."></textarea>
+<br><br>
+
+<button onclick="sendText()">Submit</button>
+
+<h3>Output</h3>
+<div id="result"></div>
+
+<script>
+async function sendText() {
+
+    const text = document.getElementById("text_input").value;
+
+    const response = await fetch("/process", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({text: text})
+    });
+
+    const data = await response.json();
+
+    document.getElementById("result").innerHTML =
+        "<p><b>You submitted:</b></p>" +
+        "<pre>" + data.text + "</pre>" + 
+        "<br><p><b>Sentiment:</b></p>" +
+        "<pre>" + data.sentiment + "</pre>";
+}
+</script>
+
+</body>
+</html>
