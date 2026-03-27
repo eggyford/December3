@@ -37,7 +37,6 @@ def filter():
     return jsonify({
         "text": text,
         "sentiment": response.choices[0].message.content
-    # ideally will be text + the sentiment analysis result. exploring options for that atm
     })
 
 def charConvert(text: str):
