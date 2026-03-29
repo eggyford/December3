@@ -39,10 +39,5 @@ def filter():
         "sentiment": response.choices[0].message.content
     })
 
-def charConvert(text: str):
-    convertedText = ''
-
-    return convertedText
-
 if __name__ == '__main__':
     app.run(debug=True)
